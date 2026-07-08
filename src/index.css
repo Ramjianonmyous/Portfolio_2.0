@@ -1,0 +1,54 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-snap-type: y mandatory; }
+body { font-family: 'Inter', sans-serif; background: #05080A; color: #fff; overflow-x: hidden; }
+::selection { background: rgba(198,249,31,0.3); color: #c6f91f; }
+.section-snap { scroll-snap-align: start; }
+.footer-snap { scroll-snap-align: end; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+.corner-accent { position: relative; }
+.corner-accent::before { content:''; position:absolute; top:0;left:0; width:30px;height:30px; border-top:1px solid rgba(198,249,31,0.4); border-left:1px solid rgba(198,249,31,0.4); }
+.corner-accent::after { content:''; position:absolute; bottom:0;right:0; width:30px;height:30px; border-bottom:1px solid rgba(198,249,31,0.4); border-right:1px solid rgba(198,249,31,0.4); }
+
+@keyframes reveal {
+  from { opacity: 0; transform: translateY(30px); filter: blur(8px); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+@keyframes spin-slow { to { transform: rotate(360deg); } }
+@keyframes pulse-ring { 0% { transform: scale(1); opacity: 0.5; } 100% { transform: scale(1.8); opacity: 0; } }
+@keyframes glow-pulse { 0%, 100% { opacity: 0.3; } 50% { opacity: 0.8; } }
+@keyframes orbit { from { transform: rotate(0deg) translateX(140px) rotate(0deg); } to { transform: rotate(360deg) translateX(140px) rotate(-360deg); } }
+
+@keyframes cert-float-1 { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-8px) rotate(-6deg); } }
+@keyframes cert-float-2 { 0%,100% { transform: translateY(0) rotate(-2deg); } 50% { transform: translateY(-10px) rotate(0deg); } }
+@keyframes cert-float-3 { 0%,100% { transform: translateY(0) rotate(8deg); } 50% { transform: translateY(-7px) rotate(10deg); } }
+@keyframes cert-float-4 { 0%,100% { transform: translateY(0) rotate(-12deg); } 50% { transform: translateY(-9px) rotate(-10deg); } }
+@keyframes cert-float-5 { 0%,100% { transform: translateY(0) rotate(-8deg); } 50% { transform: translateY(-11px) rotate(-6deg); } }
+@keyframes cert-float-6 { 0%,100% { transform: translateY(0) rotate(4deg); } 50% { transform: translateY(-8px) rotate(6deg); } }
+@keyframes cert-float-7 { 0%,100% { transform: translateY(0) rotate(10deg); } 50% { transform: translateY(-10px) rotate(12deg); } }
+
+.cert-float-1 { animation: cert-float-1 5s ease-in-out infinite; }
+.cert-float-2 { animation: cert-float-2 6s ease-in-out infinite 0.5s; }
+.cert-float-3 { animation: cert-float-3 5.5s ease-in-out infinite 1s; }
+.cert-float-4 { animation: cert-float-4 6.5s ease-in-out infinite 1.5s; }
+.cert-float-5 { animation: cert-float-5 5s ease-in-out infinite 2s; }
+.cert-float-6 { animation: cert-float-6 6s ease-in-out infinite 0.8s; }
+.cert-float-7 { animation: cert-float-7 5.8s ease-in-out infinite 1.2s; }
+
+@media (max-width: 768px) { html { scroll-snap-type: none; } }
+
+/* ===== CERTIFICATIONS — HORIZONTAL DRAG CAROUSEL ===== */
+.cert-card {
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+  cursor: grab;
+  user-select: none;
+}
+.cert-card:active { cursor: grabbing; }
+.cert-card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 20px 60px rgba(198,249,31,0.15), 0 0 0 1px rgba(198,249,31,0.3);
+}
