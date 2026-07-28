@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUpRight, ShoppingCart, MessageCircle, LayoutDashboard, NotebookPen, Bot, ShieldCheck, CreditCard, Lock } from 'lucide-react';
+import { ArrowUpRight, ShoppingCart, MessageCircle, LayoutDashboard, NotebookPen, Bot, ShieldCheck, Lock } from 'lucide-react';
 import { motion } from 'framer-motion';
 
 const iconMap = {
@@ -9,7 +9,6 @@ const iconMap = {
   'notebook-pen': NotebookPen,
   'bot': Bot,
   'shield': ShieldCheck,
-  'credit-card': CreditCard,
   'lock': Lock
 };
 
@@ -50,19 +49,10 @@ const defaultProjects = [
     href: "https://zovryn-dashboard.vercel.app/"
   },
   {
-    title: "Multi-Factor Authentication System", category: "Security", icon: "shield",
-    description: "Secure authentication system featuring multi-factor authentication (MFA), biometric login support, and advanced session management.",
-    technologies: [{ name: "Node.js", color: "#339933" }, { name: "JWT", color: "#8CC84B" }, { name: "WebAuthn", color: "#61DAFB" }]
-  },
-  {
-    title: "Payment Gateway Integration", category: "E-Commerce", icon: "credit-card",
-    description: "Seamless integration of secure payment gateways (Stripe, Razorpay) with support for subscriptions, one-time payments, and automated invoicing.",
-    technologies: [{ name: "Stripe", color: "#61DAFB" }, { name: "Razorpay", color: "#528FF0" }, { name: "Node.js", color: "#339933" }]
-  },
-  {
-    title: "Aniverse Clothing", category: "E-Commerce", icon: "shopping-cart",
+    title: "Anime-Wear Clothing", category: "E-Commerce", icon: "shopping-cart",
     description: "Full-stack anime clothing e-commerce store featuring secure payment gateway integration (Stripe), real-time inventory, dynamic admin dashboard, and order management built with the MERN stack.",
-    technologies: [{ name: "MongoDB", color: "#4DB33D" }, { name: "Express", color: "#8CC84B" }, { name: "React", color: "#61DAFB" }, { name: "Node.js", color: "#339933" }, { name: "Stripe", color: "#635BFF" }]
+    technologies: [{ name: "MongoDB", color: "#4DB33D" }, { name: "Express", color: "#8CC84B" }, { name: "React", color: "#61DAFB" }, { name: "Node.js", color: "#339933" }, { name: "Stripe", color: "#635BFF" }],
+    href: "https://anime-wear-six.vercel.app/"
   },
   {
     title: "TaskForge", category: "Productivity", icon: "notebook-pen",
